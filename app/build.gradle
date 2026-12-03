@@ -1,0 +1,46 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'dev.imguipreviewer'
+    compileSdk 34
+    // If this exact NDK is not installed and cannot be downloaded, delete the line to use AGP's default.
+    ndkVersion '26.1.10909125'
+
+    defaultConfig {
+        applicationId 'dev.imguipreviewer'
+        minSdk 24
+        // 34, not 35+: from 35 on Android draws edge-to-edge and the UI would sit under the system bars.
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+
+        ndk {
+            abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64'
+        }
+        externalNativeBuild {
+            cmake {
+                arguments '-DANDROID_STL=c++_static'
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path file('src/main/cpp/CMakeLists.txt')
+            version '3.22.1'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+}
